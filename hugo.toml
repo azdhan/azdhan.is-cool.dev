@@ -17,6 +17,10 @@ enableRobotsTXT = true
 [taxonomies]
   tag = "tags"
 
+# index.json holds the text for the search box.
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
 [params]
   description = "Personal blog of Azdhan."
   favicon = "images/favicon.png"

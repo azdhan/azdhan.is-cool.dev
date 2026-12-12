@@ -1,0 +1,104 @@
+<div id="search-panel" hidden>
+  <div class="search-space">
+    <input id="search-input" type="search" placeholder="search" autocomplete="off" aria-label="search">
+    <p id="search-status" class="search-status" hidden></p>
+    <ul id="search-results" class="blog-posts"></ul>
+  </div>
+</div>
+<script>
+  (function () {
+    var panel = document.getElementById("search-panel");
+    var open = document.getElementById("search-open");
+    var input = document.getElementById("search-input");
+    var status = document.getElementById("search-status");
+    var list = document.getElementById("search-results");
+    var index = null;
+    var loading = false;
+
+    function show() {
+      panel.hidden = false;
+      open.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+      input.value = "";
+      list.textContent = "";
+      status.hidden = true;
+      input.focus();
+      load();
+    }
+
+    function hide() {
+      panel.hidden = true;
+      open.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+
+    function load() {
+      if (index || loading) return;
+      loading = true;
+      fetch({{ "index.json" | relURL }})
+        .then(function (r) { return r.json(); })
+        .then(function (data) { index = data; loading = false; if (input.value) render(); })
+        .catch(function () { loading = false; status.hidden = false; status.textContent = "search is not ready"; });
+    }
+
+    function row(page) {
+      var li = document.createElement("li");
+      var span = document.createElement("span");
+      var i = document.createElement("i");
+      var time = document.createElement("time");
+      var a = document.createElement("a");
+      time.textContent = page.date;
+      a.href = page.url;
+      a.textContent = page.title;
+      i.appendChild(time);
+      span.appendChild(i);
+      li.appendChild(span);
+      li.appendChild(a);
+      return li;
+    }
+
+    function render() {
+      var q = input.value.trim().toLowerCase();
+      list.textContent = "";
+      if (!q || !index) {
+        status.hidden = true;
+        return;
+      }
+      var words = q.split(/\s+/);
+      var found = index.filter(function (page) {
+        var text = (page.title + " " + page.content).toLowerCase();
+        return words.every(function (w) { return text.indexOf(w) !== -1; });
+      });
+      found.sort(function (a, b) {
+        var at = a.title.toLowerCase().indexOf(q) !== -1 ? 0 : 1;
+        var bt = b.title.toLowerCase().indexOf(q) !== -1 ? 0 : 1;
+        return at - bt;
+      });
+      found = found.slice(0, 30);
+      status.hidden = false;
+      status.textContent = found.length === 1 ? "1 note" : found.length + " notes";
+      if (!found.length) {
+        status.textContent = "nothing found";
+        return;
+      }
+      found.forEach(function (page) { list.appendChild(row(page)); });
+    }
+
+    open.addEventListener("click", function () {
+      panel.hidden ? show() : hide();
+    });
+
+    input.addEventListener("input", render);
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !panel.hidden) hide();
+      if (event.key === "/" && panel.hidden) {
+        var tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (tag !== "INPUT" && tag !== "TEXTAREA") {
+          event.preventDefault();
+          show();
+        }
+      }
+    });
+  })();
+</script>

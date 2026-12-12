@@ -1,0 +1,6 @@
+[
+{{- range $i, $page := site.RegularPages -}}
+{{- if $i }},{{ end }}
+{"title":{{ $page.Title | jsonify }},"url":{{ $page.RelPermalink | jsonify }},"date":{{ ($page.Date.Format "Jan 2006") | jsonify }},"content":{{ ($page.Plain | truncate 4000) | jsonify }}}
+{{- end -}}
+]
