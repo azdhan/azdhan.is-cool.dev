@@ -45,14 +45,16 @@
       var li = document.createElement("li");
       var span = document.createElement("span");
       var i = document.createElement("i");
-      var time = document.createElement("time");
       var a = document.createElement("a");
-      time.textContent = page.date;
-      a.href = page.url;
-      a.textContent = page.title;
-      i.appendChild(time);
+      if (page.date) {
+        var time = document.createElement("time");
+        time.textContent = page.date;
+        i.appendChild(time);
+      }
       span.appendChild(i);
       li.appendChild(span);
+      a.href = page.url;
+      a.textContent = page.title;
       li.appendChild(a);
       return li;
     }
