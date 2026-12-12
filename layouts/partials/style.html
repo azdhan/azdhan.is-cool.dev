@@ -263,6 +263,49 @@
     width: max-content;
   }
 
+  /* players, posts and pictures added by pasting a URL */
+  .embed {
+    display: block;
+    margin: 1.2em 0;
+  }
+
+  .embed iframe,
+  .embed video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+  }
+
+  .embed--video iframe {
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .embed--post {
+    max-width: 550px;
+  }
+
+  .embed--post iframe {
+    border-radius: 4px;
+  }
+
+  .embed--image img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .embed-caption {
+    display: block;
+    font-size: 0.85em;
+    color: #555;
+  }
+
+  html[data-theme="dark"] .embed-caption {
+    color: #aaa;
+  }
+
   /* blog post list */
   ul.blog-posts {
     list-style-type: none;

@@ -1,0 +1,2 @@
+{{- /* Pictures written with Markdown (![text](url)) load lazily and fit the page. */ -}}
+<span class="embed embed--image"><img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">{{ with .Title }}<span class="embed-caption">{{ . }}</span>{{ end }}</span>

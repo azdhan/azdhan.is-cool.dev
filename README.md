@@ -96,11 +96,52 @@ draft = false
 +++
 
 Write the post here. Use Markdown: `#` for a heading, `**bold**`,
-`[link](https://example.com)`, `> quote`, `- list item`.
+`[link](https://example.com)`, `> quote`, `- list item`. A URL alone on a
+line becomes a player or a picture (see "Links, videos and pictures").
 ```
 
 The title is what readers see. The filename is what appears in the URL. They do
 not have to match, but keeping them close is easier to manage.
+
+## Links, videos and pictures
+
+Write normal Markdown. The site turns it into normal text, links, lists and
+headings. You never see the symbols on the page.
+
+Put a video, a post or a picture URL alone on its own line. The site shows the
+player or the picture. This works for:
+
+| Paste this | You get |
+| --- | --- |
+| a YouTube link (also `youtu.be` and Shorts) | the video player |
+| a Spotify link (track, album, playlist, episode, show) | the Spotify player |
+| an X or Twitter post link | the post |
+| an Instagram post or reel link | the post |
+| a Vimeo link | the video player |
+| a SoundCloud link | the player |
+| an image URL ending in `.jpg`, `.png`, `.gif`, `.webp` and so on | the picture |
+| an `.mp4` or `.webm` URL | the video |
+
+Example:
+
+```markdown
+https://www.youtube.com/watch?v=mQ6STloEhq8
+
+https://images.pexels.com/photos/9017731/pexels-photo-9017731.jpeg
+```
+
+If you give the link your own words, it stays a normal link:
+
+```markdown
+[the trailer](https://www.youtube.com/watch?v=mQ6STloEhq8)
+```
+
+Two rules for clean pages:
+
+- Leave one empty line after a list. Without it, the next line joins the last
+  list item.
+- Do not put backslashes before `[` `]` `*` or `_`. The site reads the symbols
+  as they are.
 
 ## Publish
 

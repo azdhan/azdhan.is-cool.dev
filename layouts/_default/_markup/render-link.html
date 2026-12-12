@@ -1,0 +1,109 @@
+{{- /* One rule for every link in the Markdown:
+  a link that is only a pasted URL becomes a player or a picture;
+  a link with its own words stays a normal link. */ -}}
+{{- $dest := .Destination -}}
+{{- $text := .Text | plainify | strings.TrimSpace -}}
+{{- $bare := or (eq $text "") (eq $text $dest) -}}
+{{- $kind := "" -}}
+{{- $src := "" -}}
+{{- $height := "" -}}
+{{- $class := "" -}}
+{{- $label := "" -}}
+
+{{- if $bare -}}
+  {{- $u := $dest -}}
+
+  {{- if not $kind -}}
+    {{- with findRESubmatch `(?i)^(?:https?:)?//(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:[^#]*&)?v=|shorts/|embed/|live/|v/)|youtu\.be/)([A-Za-z0-9_-]{11})` $u 1 -}}
+      {{- $kind = "iframe" -}}
+      {{- $src = printf "https://www.youtube-nocookie.com/embed/%s" (index (index . 0) 1) -}}
+      {{- $class = "embed embed--video" -}}
+      {{- $label = "YouTube video" -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $kind -}}
+    {{- with findRESubmatch `(?i)^(?:https?:)?//open\.spotify\.com/(?:intl-[a-z-]+/)?(track|album|playlist|episode|show|artist)/([A-Za-z0-9]+)` $u 1 -}}
+      {{- $g := index . 0 -}}
+      {{- $kind = "iframe" -}}
+      {{- $src = printf "https://open.spotify.com/embed/%s/%s" (index $g 1) (index $g 2) -}}
+      {{- $class = "embed embed--audio" -}}
+      {{- $label = "Spotify player" -}}
+      {{- if eq (index $g 1) "track" -}}
+        {{- $height = "152" -}}
+      {{- else if eq (index $g 1) "episode" -}}
+        {{- $height = "232" -}}
+      {{- else -}}
+        {{- $height = "352" -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $kind -}}
+    {{- with findRESubmatch `(?i)^(?:https?:)?//(?:www\.)?(?:twitter\.com|x\.com)/[A-Za-z0-9_]+/status(?:es)?/([0-9]+)` $u 1 -}}
+      {{- $kind = "iframe" -}}
+      {{- $src = printf "https://platform.twitter.com/embed/Tweet.html?id=%s&dnt=true" (index (index . 0) 1) -}}
+      {{- $class = "embed embed--post" -}}
+      {{- $height = "580" -}}
+      {{- $label = "Post on X" -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $kind -}}
+    {{- with findRESubmatch `(?i)^(?:https?:)?//(?:www\.)?instagram\.com/(?:[A-Za-z0-9_.]+/)?(p|reels?|tv)/([A-Za-z0-9_-]+)` $u 1 -}}
+      {{- $g := index . 0 -}}
+      {{- $type := index $g 1 -}}
+      {{- if eq $type "reels" -}}{{- $type = "reel" -}}{{- end -}}
+      {{- $kind = "iframe" -}}
+      {{- $src = printf "https://www.instagram.com/%s/%s/embed/captioned/" $type (index $g 2) -}}
+      {{- $class = "embed embed--post" -}}
+      {{- $height = "620" -}}
+      {{- $label = "Instagram post" -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $kind -}}
+    {{- with findRESubmatch `(?i)^(?:https?:)?//(?:www\.)?vimeo\.com/([0-9]+)` $u 1 -}}
+      {{- $kind = "iframe" -}}
+      {{- $src = printf "https://player.vimeo.com/video/%s" (index (index . 0) 1) -}}
+      {{- $class = "embed embed--video" -}}
+      {{- $label = "Vimeo video" -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $kind -}}
+    {{- if findRE `(?i)^(?:https?:)?//(?:www\.|m\.)?(?:soundcloud\.com|on\.soundcloud\.com)/` $u -}}
+      {{- $kind = "iframe" -}}
+      {{- $src = printf "https://w.soundcloud.com/player/?url=%s&color=%%23ff5500" (urlquery $u) -}}
+      {{- $class = "embed embed--audio" -}}
+      {{- $height = "166" -}}
+      {{- $label = "SoundCloud player" -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $kind -}}
+    {{- if findRE `(?i)^https?://.+\.(jpe?g|png|gif|webp|avif|svg)(\?\S*)?$` $u -}}
+      {{- $kind = "img" -}}
+      {{- $src = $u -}}
+      {{- $class = "embed embed--image" -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $kind -}}
+    {{- if findRE `(?i)^https?://.+\.(mp4|webm|mov|m4v)(\?\S*)?$` $u -}}
+      {{- $kind = "video" -}}
+      {{- $src = $u -}}
+      {{- $class = "embed embed--video" -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if eq $kind "iframe" -}}
+<span class="{{ $class }}"><iframe src="{{ $src | safeURL }}" title="{{ $label }}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen{{ with $height }} height="{{ . }}"{{ end }}></iframe></span>
+{{- else if eq $kind "img" -}}
+<span class="{{ $class }}"><img src="{{ $src | safeURL }}" alt="{{ with .Title }}{{ . }}{{ else }}image{{ end }}" loading="lazy"></span>
+{{- else if eq $kind "video" -}}
+<span class="{{ $class }}"><video src="{{ $src | safeURL }}" controls preload="metadata"></video></span>
+{{- else -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- end -}}

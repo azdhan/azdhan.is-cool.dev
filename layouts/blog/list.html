@@ -1,6 +1,6 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
-{{ .Content }}
+{{ partial "content.html" . }}
 
 {{ $pages := where site.RegularPages "Section" "in" (slice "personal-essays" "reviews" "thought-notes") }}
 {{ partial "post_list.html" $pages.ByDate.Reverse }}

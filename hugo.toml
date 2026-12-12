@@ -25,8 +25,13 @@ enableRobotsTXT = true
   dateFormat = "2 Jan 2006"
   blogcategories = ["personal essays", "reviews", "thought notes"]
 
-# Look of code blocks.
+# Markdown settings.
 [markup]
+  # Allow plain HTML (for example an iframe) inside a Markdown file.
+  [markup.goldmark.renderer]
+    unsafe = true
+
+  # Look of code blocks.
   [markup.highlight]
     style = "friendly"
     lineNos = true
