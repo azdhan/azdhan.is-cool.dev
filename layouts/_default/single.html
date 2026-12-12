@@ -7,10 +7,8 @@
 {{ end }}{{ end }}
 <h1>{{ .Title }}</h1>
 {{ if not .Date.IsZero }}
-<p>
-  <i>
-    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (default "02 Jan, 2006" site.Params.dateFormat) }}</time>
-  </i>
+<p class="post-meta">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (default "02 Jan, 2006" site.Params.dateFormat) }}</time>
 </p>
 {{ end }}
 <content>
