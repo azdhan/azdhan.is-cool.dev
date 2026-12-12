@@ -1,0 +1,20 @@
++++
+title = "Dhamaka (2022)"
+date = "2023-03-24"
+tags = ["film", "telugu"]
+draft = false
++++
+
+For undisclosed reasons, there seems to be a bit of hesitancy to appreciate the commercial cinema. A critic takes pride in praising an “art” cinema, much worse, a critic takes pride in bashing the commercial cinema. When there are multitudes of a single art form with various intentions, such classification in judgements seems rightfully justified. But, the detesting tendencies to “hate” a particular type of cinema is a disgrace to the cinema itself. Dhamaka is a movie which requires a bit of effort from any cinephile to appreciate it for its minimal merits and basic storyline.
+
+Dhamaka is, just like any other *commercial* movie, it is a mix of many movies. I wouldn’t be surprised if you had already found many “references or inspirations”. You’d find a bit of King (2008), Gauthamnanda (2017), Ala Vaikuntapuramlo (2020), Adhurs (2010) and particularly SV Krishna Reddy’s Abhishekam (1998) too.
+
+Trinadha Rao Nakkina -who realized the harsh reality of film industry and the audience which serves the star-filled commercial cinema- had been making either commercial cinema or cinema with commercial elements. Dhamaka, written and scripted by Prasanna Kumar Bezawada, is not to be consumed with a light mindedness if you want to *enjoy*  the film. Swami Vivek-Ananda Chakravarthy (Ravi Teja) is a dual character played by a single person juggling alternate days among rich family and middle-class family because he is loved by both families, one of which had found him as a missing child on the streets. The hero obviously is delivered to us in a default savior-complex. He saves the heroine (*duh*!), his both families and a business empire too.
+
+Anand Chakravathry’s adoptive father, Nanda Goapal Chakravarthy, is a saint-like capitalist with a heart of communist who gives away half of his shares to charity and half of it to all the employees. The villain played by Jayaram is a just template antagonist without any essence to the character. The motives are too bland. The emotions are unconvincing. It's a mess if you zoomin. But, it's funif we just zoom out and lay down to the back of our seats just to enjoy the mass-y beats of Bheems Ceciroleo. His energetic foot-tappy music is on par with Ravi tejas’s hyper energy- which was surprisingly matched by Sreeleela too as a dancer.
+
+Old wine in the new bottle has been the tradition of commercial cinema everywhere. But, when it is presented as something fresh, then it is likable. For example, the set pieces designed by Sri Nagendra Tangala have a certain commercial feel to it. Be it Raviteja’s entry scene or the song succeeding to it. It has various locations and sets which try to give us a fresh look. Which is not bad actually.
+
+Perhaps, audiences connected to the laughter alluded to by comic sounds at the jokes which reminds us of television and reels. It was unnecessary. But, if it had worked for them, then, who am i to judge the merits of it when the bucks are the driving factor to make creative choices in commercial cinema. Anyway, the comic timing of Ravi Teja and Rao Ramesh- accompanied by Hyper Adi, is also energetic but the essence in the jokes is completely missing. For example, Indra’s (2002) tributal spoof impersonating Chiranjeevi and Prakash Raj by Ravi Teja and Rao Ramesh might have generated a few whistles in theaters but it is completely out of place. The writing should’ve been much better at bettering jokes and punchlines, more importantly, characters. The villain character and Sreeleela’s character are just dumb downed versions to maintain the hero's wit.
+
+The surprising ‘Pulsar Bike’ song at the near-end of the film is a good dosage of mass-y-ness needed for the film at the moment when the trajectories of story have become obviously clear.  It has re-energized the film which saw its cliched downfall post-interval after the best BGM track-ed fight of the movie at interval block. Overall, Dhamaka is much needed commercial relief for Ravi Teja & team if not for the art of commercial cinema.
