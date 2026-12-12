@@ -36,7 +36,6 @@
     overflow-wrap: break-word;
     line-height: 1.5;
     color: var(--text-color);
-    text-transform: lowercase;
   }
 
   h1,
@@ -79,7 +78,7 @@
 
   .top {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 1rem;
   }
@@ -87,10 +86,31 @@
   #theme-toggle {
     background: none;
     border: 1px solid var(--input-border);
+    border-radius: 50%;
     color: var(--text-color);
-    padding: 0.1rem 0.6rem;
-    font: inherit;
-    letter-spacing: 0.04em;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+  }
+
+  #theme-toggle svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  #theme-toggle .icon-sun {
+    display: none;
+  }
+
+  html[data-theme="dark"] #theme-toggle .icon-sun {
+    display: block;
+  }
+
+  html[data-theme="dark"] #theme-toggle .icon-moon {
+    display: none;
   }
 
   #theme-toggle:hover {
