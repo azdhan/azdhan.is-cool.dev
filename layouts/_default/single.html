@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{ with .CurrentSection }}
+  <p class="breadcrumb">
+    {{ with .Parent }}{{ if ne .RelPermalink "/" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a> / {{ end }}{{ end }}
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </p>
+{{ end }}
+<h1>{{ .Title }}</h1>
+<p>
+  <i>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (default "02 Jan, 2006" site.Params.dateFormat) }}</time>
+  </i>
+</p>
+<content>
+  {{ .Content }}
+</content>
+{{- partial "post_footer.html" . -}}
+{{ end }}

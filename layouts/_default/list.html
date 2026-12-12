@@ -1,0 +1,25 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+
+{{ if eq .Kind "taxonomy" }}
+  <p class="tag-list">
+    {{ range .Pages }}
+      <a href="{{ .RelPermalink }}">#{{ .Title }}</a> ({{ len .Pages }})
+    {{ else }}
+      no tags yet
+    {{ end }}
+  </p>
+{{ else }}
+  {{ if .IsSection }}
+    {{ with .Sections }}
+      <p class="subsections">
+        {{ range $i, $section := . }}{{ if $i }} · {{ end }}<a href="{{ $section.RelPermalink }}">{{ $section.Title }}</a>{{ end }}
+      </p>
+    {{ end }}
+    {{ partial "post_list.html" .RegularPagesRecursive }}
+  {{ else }}
+    {{ partial "post_list.html" .Pages }}
+  {{ end }}
+{{ end }}
+{{ end }}

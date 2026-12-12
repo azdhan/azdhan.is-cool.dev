@@ -13,13 +13,8 @@ theme = "hugo-bearblog"
 # Makes /robots.txt for search engines.
 enableRobotsTXT = true
 
-# Bear Blog style URLs: /my-post/ instead of /blog/my-post/
-[permalinks]
-  blog = "/:slug/"
-
-# One category per kind of writing. The header reads these from params below.
+# Tags are the only taxonomy. Categories are folders in content/.
 [taxonomies]
-  category = "categories"
   tag = "tags"
 
 [params]
@@ -28,7 +23,7 @@ enableRobotsTXT = true
   images = ["images/share.png"]
   title = "Azdhan"
   dateFormat = "2 Jan 2006"
-  blogcategories = ["personal essays", "movie reviews", "thought notes"]
+  blogcategories = ["personal essays", "reviews", "thought notes"]
 
 # Look of code blocks.
 [markup]

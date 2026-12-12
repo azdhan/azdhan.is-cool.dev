@@ -2,8 +2,8 @@
 title = "Alien Romulus (2024)"
 slug = "alien-romulus"
 date = "2026-07-07"
-categories = ["movie reviews"]
-tags = ["film"]
+aliases = ["/alien-romulus/"]
+tags = ["film", "sci-fi", "horror"]
 +++
 
 *Claustrophobic Inescapability added with Dilemmas of AI-Cyborgs and Humanity.*

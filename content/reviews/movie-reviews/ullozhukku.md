@@ -2,8 +2,8 @@
 title = "Ullozhukku (2024)"
 slug = "ullozhukku"
 date = "2026-07-05"
-categories = ["movie reviews"]
-tags = ["film"]
+aliases = ["/ullozhukku/"]
+tags = ["film", "malayalam"]
 +++
 
 **Ullozhukku is a story of how two women understand the plight of each other and accept them without any pride or contempt. Just as it is. A heartfelt beautiful drama of an unusual mother-in-law and daughter-in-law that we see in our pop-culture.**

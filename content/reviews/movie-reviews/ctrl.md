@@ -2,8 +2,8 @@
 title = "CTRL (2024)"
 slug = "ctrl"
 date = "2026-07-06"
-categories = ["movie reviews"]
-tags = ["film"]
+aliases = ["/ctrl/"]
+tags = ["film", "hindi", "ai"]
 +++
 
 At some point in our human civilization's timeline we discovered critical thinking and began building technology. CUT TO: Today. We are all aware where we are right now. The technology built by the human collective is growing at the pace that humans can't cope. What do we do to take back the CTRL of our life? That's the question Vikramaditya Motwane's directorial written by Avinash Sampath questions, but doesn't answer– because it can't.

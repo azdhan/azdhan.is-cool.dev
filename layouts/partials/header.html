@@ -9,7 +9,7 @@
   <span class="label">blog:</span>
   {{- range $i, $category := site.Params.blogcategories -}}
     {{- if $i }}<span class="sep">·</span>{{ end -}}
-    {{- with site.GetPage (printf "/categories/%s" (urlize $category)) -}}
+    {{- with site.GetPage (printf "/%s" (urlize $category)) -}}
       <a href="{{ .RelPermalink }}">{{ $category }}</a>
     {{- else -}}
       <span>{{ $category }}</span>

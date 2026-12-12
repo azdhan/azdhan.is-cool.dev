@@ -2,8 +2,8 @@
 title = "Amaran (2024)"
 slug = "amaran"
 date = "2026-07-08"
-categories = ["movie reviews"]
-tags = ["film"]
+aliases = ["/amaran/"]
+tags = ["film", "tamil"]
 +++
 
 *Amaran Loses Something Essential While it is Busy in Serving Indian Patriotism and Tributes to Major Mukund Varadarajan*

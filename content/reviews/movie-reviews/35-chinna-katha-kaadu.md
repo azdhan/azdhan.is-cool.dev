@@ -2,8 +2,8 @@
 title = "35 Chinna Katha Kaadu (2024)"
 slug = "35-chinna-katha-kaadu"
 date = "2026-07-09"
-categories = ["movie reviews"]
-tags = ["film"]
+aliases = ["/35-chinna-katha-kaadu/"]
+tags = ["film", "telugu"]
 +++
 
 *Must Watch For Kids and Parents.*

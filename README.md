@@ -2,67 +2,150 @@
 
 This folder holds the source of the blog at **https://azdhan.is-cool.dev**.
 Hugo (a program that turns Markdown files into web pages) builds it on the VPS.
-nginx (the web server) serves the result.
+nginx (the web server) serves the result. The same folder is backed up at
+**https://github.com/azdhan/azdhan.is-cool.dev**.
 
 ## Where things live
 
 | Thing | Place |
 | --- | --- |
-| Site source (this folder) | your computer and `/srv/blog` on the VPS |
+| Site source (this folder) | your computer, GitHub, and `/srv/blog` on the VPS |
 | Built pages (live site) | `/var/www/azdhan.is-cool.dev` on the VPS |
 | Server | `ubuntu@129.225.95.158` (SSH key: `~/.ssh/oracle-vps.key`) |
 | Settings | `hugo.toml` |
-| Posts | `content/blog/` |
 | Homepage (the about page) | `content/_index.md` |
+| All posts page | `content/blog/_index.md` → `/blog/` |
+| Personal essays | `content/personal-essays/` |
+| Reviews | `content/reviews/` |
+| Thought notes | `content/thought-notes/` |
+| New post template | `template.md` |
 | Theme | hugo-bearblog, in `/srv/blog/themes/hugo-bearblog` |
 
-## Add a post
-
-1. Make a new file in `content/blog/`. Name it with dashes, no spaces.
-   Example: `content/blog/reading-notes.md`
-2. Start the file like this:
+## Folder structure
 
 ```
-+++
-title = "Reading notes"
-date = "2026-12-09"
-categories = ["thought notes"]
-tags = ["reading"]
-+++
-
-Text of the post goes here. Use Markdown: `#` for a heading,
-`**bold**`, `[link](https://example.com)`.
+content/
+├─ _index.md                         →  /
+├─ blog/
+│  └─ _index.md                      →  /blog/
+├─ personal-essays/
+│  ├─ _index.md                      →  /personal-essays/
+│  └─ my-essay.md                    →  /personal-essays/my-essay/
+├─ reviews/
+│  ├─ _index.md                      →  /reviews/
+│  ├─ movie-reviews/
+│  │  ├─ _index.md                   →  /reviews/movie-reviews/
+│  │  ├─ ctrl.md                     →  /reviews/movie-reviews/ctrl/
+│  │  └─ ...
+│  ├─ series-reviews/
+│  │  └─ _index.md                   →  /reviews/series-reviews/
+│  ├─ short-film-reviews/
+│  │  └─ _index.md                   →  /reviews/short-film-reviews/
+│  └─ book-reviews/
+│     └─ _index.md                   →  /reviews/book-reviews/
+└─ thought-notes/
+   ├─ _index.md                      →  /thought-notes/
+   └─ my-note.md                     →  /thought-notes/my-note/
 ```
 
-`categories` must be one of `personal essays`, `movie reviews` or
-`thought notes` (the list lives in `hugo.toml` under `blogcategories`).
-The header links each category to its page.
+The folder is the category. The filename is the URL slug. A post lives in
+exactly one folder, so it has exactly one category.
 
-3. Do not set `draft = true`, or the post will not appear.
-   Use `draft = true` when you want to keep a half-written post out of the site.
-4. Save the file.
+## Categories vs tags
+
+- **Category** = the folder you put the file in. One per post.
+- **Tag** = a line in the file's front matter. As many per post as you want.
+- All tags are listed automatically at **https://azdhan.is-cool.dev/tags/**.
+  Each tag also gets its own page, e.g. `/tags/film/`.
+- Use lowercase, hyphenated tags: `film`, `telugu`, `sci-fi`, `privacy`, `ai`.
+- Do not tag a post with its category (`movie reviews`). The folder already
+  says that. Tags should cut across categories.
+
+There is no tag folder and no tag file to maintain. Hugo builds every tag page
+from the `tags = [...]` lines in the posts.
+
+## Write a new post
+
+1. Copy `template.md` into the right folder. Rename it with lowercase letters
+   and hyphens, no spaces.
+2. Fill in `title`, `date` and `tags`.
+3. Write the post in Markdown below the `+++` block.
+4. Set `draft = false` when it is ready. While it is `true`, it stays off the
+   live site.
+5. Publish (see below).
+
+Where to put it:
+
+| Kind of writing | Folder | Example |
+| --- | --- | --- |
+| Personal essay | `content/personal-essays/` | `my-first-essay.md` |
+| Movie review | `content/reviews/movie-reviews/` | `ctrl-2024.md` |
+| Series review | `content/reviews/series-reviews/` | `the-bear.md` |
+| Short film review | `content/reviews/short-film-reviews/` | `a-short-film.md` |
+| Book review | `content/reviews/book-reviews/` | `the-book.md` |
+| Thought note | `content/thought-notes/` | `on-attention.md` |
+
+The complete front matter:
+
+```toml
++++
+title = "CTRL (2024)"
+date = "2026-12-12"
+tags = ["film", "hindi", "ai"]
+draft = false
++++
+
+Write the post here. Use Markdown: `#` for a heading, `**bold**`,
+`[link](https://example.com)`, `> quote`, `- list item`.
+```
+
+The title is what readers see. The filename is what appears in the URL. They do
+not have to match, but keeping them close is easier to manage.
 
 ## Publish
 
-Run this in the project folder (Git Bash):
+The one command, from this folder in Git Bash:
 
 ```bash
+bash publish.sh "add: ctrl review"
+```
+
+It commits everything, pushes to GitHub, then rebuilds the live site on the VPS.
+If there is nothing new, it says so and does nothing.
+
+If you want the steps separately:
+
+```bash
+git add -A
+git commit -m "add: ctrl review"
+git push
 bash deploy.sh
 ```
 
-The script copies the source to the VPS and rebuilds the site there. It prints
-the page count when it is done. Then open https://azdhan.is-cool.dev and hard
-refresh the page (Ctrl+F5) to see the change.
+`git push` only updates GitHub. `bash deploy.sh` is what updates the VPS.
+`publish.sh` runs both.
 
-You can also tell the agent "publish the site" and it runs the script for you.
+After publishing, open https://azdhan.is-cool.dev and press Ctrl+F5 to bypass
+the browser cache.
 
-## Edit a post that is already live
+## Edit or delete a post
 
-Open the file in `content/blog/`, change it, save it, then run `bash deploy.sh`.
+- Edit: open the file, change it, then run `bash publish.sh "edit: ..."`.
+- Delete: remove the file, then run `bash publish.sh "remove: ..."`.
+- Rename the file and the URL changes. If the old URL was shared, add an
+  `aliases` line so the old link redirects:
 
-## Delete a post
+```toml
+aliases = ["/old-slug/"]
+```
 
-Remove its file from `content/blog/`, then run `bash deploy.sh`.
+## Add a new category or subcategory
+
+1. Make a folder inside `content/` (or inside `content/reviews/` for a review
+   subcategory).
+2. Add an `_index.md` inside it with a `title` and a short description.
+3. If it is a top-level category, add its name to `blogcategories` in
+   `hugo.toml`. The header reads that list.
 
 ## Notes
 
