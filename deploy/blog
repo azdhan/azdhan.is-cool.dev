@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Build the site on the VPS. Run on the VPS as the ubuntu user.
+set -euo pipefail
+cd /srv/blog
+/usr/local/bin/hugo --minify --cleanDestinationDir \
+  -d /var/www/azdhan.is-cool.dev
+echo "Built $(date '+%Y-%m-%d %H:%M:%S') by $(whoami)"

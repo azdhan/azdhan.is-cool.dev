@@ -1,0 +1,19 @@
+<script>
+  (function () {
+    var button = document.getElementById("theme-toggle");
+    function paint() {
+      button.textContent = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    }
+    button.addEventListener("click", function () {
+      if (document.documentElement.dataset.theme === "dark") {
+        delete document.documentElement.dataset.theme;
+        localStorage.setItem("theme", "light");
+      } else {
+        document.documentElement.dataset.theme = "dark";
+        localStorage.setItem("theme", "dark");
+      }
+      paint();
+    });
+    paint();
+  })();
+</script>

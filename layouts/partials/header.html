@@ -1,0 +1,14 @@
+<div class="top">
+  <a href="{{ "" | relURL }}" class="title">
+    <h2>{{ .Site.Title }}</h2>
+  </a>
+  <button id="theme-toggle" type="button" aria-label="toggle dark mode">dark</button>
+</div>
+<hr>
+<nav>
+  <span class="label">blog:</span>
+  {{- range $i, $category := site.Params.blogcategories -}}
+    {{- if $i }}<span class="sep">·</span>{{ end -}}
+    <a href="{{ printf "categories/%s/" (urlize $category) | relURL }}">{{ $category }}</a>
+  {{- end -}}
+</nav>

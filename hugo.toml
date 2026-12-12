@@ -1,0 +1,39 @@
+# Site address. Every link Hugo builds uses this value.
+baseURL = "https://azdhan.is-cool.dev/"
+
+# Basic site details.
+title = "Azdhan"
+author = "Azdhan"
+locale = "en-us"
+copyright = "© 2026 Azdhan"
+
+# The theme folder name inside themes/.
+theme = "hugo-bearblog"
+
+# Makes /robots.txt for search engines.
+enableRobotsTXT = true
+
+# Bear Blog style URLs: /my-post/ instead of /blog/my-post/
+[permalinks]
+  blog = "/:slug/"
+
+# One category per kind of writing. The header reads these from params below.
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[params]
+  description = "Personal blog of Azdhan."
+  favicon = "images/favicon.png"
+  images = ["images/share.png"]
+  title = "Azdhan"
+  dateFormat = "2 Jan 2006"
+  blogcategories = ["personal essays", "movie reviews", "thought notes"]
+
+# Look of code blocks.
+[markup]
+  [markup.highlight]
+    style = "friendly"
+    lineNos = true
+    lineNumbersInTable = false
+    codeFences = true
