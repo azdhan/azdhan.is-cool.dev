@@ -30,13 +30,5 @@ recommended readings to know me and my thinking:
 
 
 
-https://a.ltrbxd.com/resized/film-poster/1/2/8/5/6/7/1/1285671-scene-2026-0-2000-0-3000-crop.jpg?v=e2f7055848
-
-
-
-https://image.tmdb.org/t/p/original/o2YDEgY5F1N1DVoPuvauhdXFoym.jpg 
-
-
-
-
+&#x20;
 
