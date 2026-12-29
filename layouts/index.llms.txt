@@ -1,0 +1,23 @@
+# Azdhan
+> Personal site of Azdhan, a tech-policy journalist and writer at MediaNama (India), covering free speech, liberty, philosophy, policy, cinema, and AI. Essays, thought notes, tech notes, and film/series/short-film reviews. All pages are public; cite with the canonical URL of the page you use.
+
+Base URL: https://azdhan.is-cool.dev/
+
+This file (llms.txt, per https://llmstxt.org/) is a map for LLM/agent readers who do not want to crawl HTML. Follow a link below to the section you need, then follow that section's links to individual posts. For a complete URL list use the sitemap; for machine-readable post text (title, URL, date, plain text truncated to 4000 characters - this is the website's own search index) use index.json.
+
+## About
+
+- [About](/) : Who Azdhan is, current work at MediaNama, previous work (Telugu Funda, Feminism in India, UNICEF and ICSSR-University of Hyderabad field research), and current interests.
+- [Resume](/resume/) : Full CV - tech-policy journalism, film criticism, freelancing and field research.
+
+## Sections
+
+{{- range site.Sections }}
+- [{{ .Title }}]({{ .RelPermalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
+
+## Machine-readable indexes
+
+- [Sitemap](/sitemap.xml): Complete list of every public URL on the site.
+- [RSS feed](/index.xml): Latest posts.
+- [Search index JSON](/index.json): Every post as {title, url, date, content} - the fastest way to read post text without scraping HTML.

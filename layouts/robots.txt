@@ -1,0 +1,118 @@
+# robots.txt for https://azdhan.is-cool.dev/
+# Policy: ALLOW all discoverability crawlers - web search, AI search
+# indexes, AI training crawlers, and user-triggered fetchers.
+# A named group replaces the "*" group for that bot (RFC 9309), so
+# every group below repeats Allow: / explicitly.
+# Note: user-triggered fetchers (e.g. ChatGPT-User, Perplexity-User,
+# Google-Agent) may fetch a page a user asked for regardless of
+# robots.txt; listing them Allow is a statement of intent only.
+
+# Default: any crawler not named below
+User-agent: *
+Allow: /
+
+# --- Web search crawlers ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# --- AI search / answer indexes (citable in AI answers) ---
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: meta-webindexer
+Allow: /
+
+User-agent: Amzn-SearchBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-Index
+Allow: /
+
+# --- AI training crawlers ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: MistralAI-Training
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# --- Training opt-out TOKENS (not crawlers; no separate UA) ---
+# Google-Extended: controls Googlebot-crawled content use for Gemini
+#   model training + grounding in Google AI products OUTSIDE Search.
+#   Allow = may be used. Blocking it would NOT affect Google Search,
+#   AI Overviews, or AI Mode (those use Googlebot + Search Console).
+# Applebot-Extended: same idea for Apple Intelligence training.
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# --- User-triggered fetchers (fetch on a person's request) ---
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
+User-agent: Amzn-User
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: Google-Agent
+Allow: /
+
+User-agent: Claude-Agent
+Allow: /
+
+User-agent: OAI-AdsBot
+Allow: /
+
+# --- Draft shared "AI training preference" signal (IETF aipref) ---
+# Honoured by Anthropic since Oct 2026; Google planned early 2027.
+# Allow = no objection to training use. Unknown tokens are ignored
+# by crawlers that do not support it.
+User-agent: __usage_ai-training
+Allow: /
+
+Sitemap: https://azdhan.is-cool.dev/sitemap.xml

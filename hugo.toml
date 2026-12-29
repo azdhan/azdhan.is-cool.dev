@@ -19,7 +19,15 @@ enableRobotsTXT = true
 
 # index.json holds the text for the search box.
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "LLMS"]
+
+# Generates /llms.txt (layouts/index.llms.txt) for LLM/agent readers.
+[outputFormats]
+  [outputFormats.LLMS]
+    mediaType = "text/plain"
+    baseName = "llms"
+    isPlainText = true
+    notAlternative = true
 
 [params]
   description = "Personal blog of Azdhan."
