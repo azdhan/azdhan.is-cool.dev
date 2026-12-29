@@ -1,5 +1,5 @@
 +++
-title = "personal essays"
+title = "essays"
 weight = 1
 +++
 
