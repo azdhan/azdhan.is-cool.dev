@@ -51,7 +51,7 @@ but AI is \*evolving\* (ahem!). quite fast. deepfakes have already reached a poi
 
 
 
-!\[\[Pasted image 20261229221216.png]]
+![](https://images.wsj.net/im-953526/?width=2900&height=1933)
 
 &#x20; 
 
