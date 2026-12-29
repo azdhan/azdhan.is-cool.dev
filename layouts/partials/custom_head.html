@@ -8,47 +8,31 @@
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="describedby" href="{{ "/llms.txt" | absURL }}" type="text/plain" title="llms.txt - guide for LLM and agent readers">
 {{ if .IsHome }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": {{ printf "%s#person" site.BaseURL | jsonify }},
-      "name": "Azdhan",
-      "url": {{ site.BaseURL | jsonify }},
-      "jobTitle": "Tech-policy journalist and writer",
-      "description": "i was named azdhan. if my work is how i will be defined and identified, i work as a tech-policy journalist and writer at medianama.",
-      "sameAs": ["https://www.medianama.com/author/azdhan-basha/"]
-    },
-    {
-      "@type": "WebSite",
-      "@id": {{ printf "%s#website" site.BaseURL | jsonify }},
-      "name": {{ site.Title | jsonify }},
-      "url": {{ site.BaseURL | jsonify }},
-      "inLanguage": "en",
-      "author": { "@id": {{ printf "%s#person" site.BaseURL | jsonify }} },
-      "publisher": { "@id": {{ printf "%s#person" site.BaseURL | jsonify }} }
-    }
-  ]
-}
-</script>
+{{ $personID := printf "%s#person" site.BaseURL }}
+{{ $graph := dict
+  "@context" "https://schema.org"
+  "@graph" (slice
+    (dict "@type" "Person" "@id" $personID "name" "Azdhan" "url" site.BaseURL
+      "jobTitle" "Tech-policy journalist and writer"
+      "description" "i was named azdhan. if my work is how i will be defined and identified, i work as a tech-policy journalist and writer at medianama."
+      "sameAs" (slice "https://www.medianama.com/author/azdhan-basha/"))
+    (dict "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "name" site.Title "url" site.BaseURL
+      "inLanguage" "en"
+      "author" (dict "@id" $personID)
+      "publisher" (dict "@id" $personID)))
+}}
+<script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
 {{ else if .IsPage }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": {{ .Title | jsonify }},
-  "url": {{ .Permalink | jsonify }},
-  {{ with .Date }} {{ if not .IsZero }}"datePublished": {{ .Format "2006-01-02T15:04:05Z07:00" | jsonify }},{{ end }}{{ end }}
-  {{ with .Lastmod }} {{ if not .IsZero }}"dateModified": {{ .Format "2006-01-02T15:04:05Z07:00" | jsonify }},{{ end }}{{ end }}
-  "description": {{ (.Description | default (.Summary | plainify) | truncate 300) | jsonify }},
-  "inLanguage": "en",
-  "author": {
-    "@type": "Person",
-    "name": "Azdhan",
-    "url": {{ site.BaseURL | jsonify }}
-  }
-}
-</script>
+{{ $posting := dict
+  "@context" "https://schema.org"
+  "@type" "BlogPosting"
+  "headline" .Title
+  "url" .Permalink
+  "description" (.Description | default (.Summary | plainify) | truncate 300)
+  "inLanguage" "en"
+  "author" (dict "@type" "Person" "name" "Azdhan" "url" site.BaseURL)
+}}
+{{ with .Date }}{{ if not .IsZero }}{{ $posting = merge $posting (dict "datePublished" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}{{ end }}
+{{ with .Lastmod }}{{ if not .IsZero }}{{ $posting = merge $posting (dict "dateModified" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}{{ end }}
+<script type="application/ld+json">{{ $posting | jsonify | safeJS }}</script>
 {{ end }}
