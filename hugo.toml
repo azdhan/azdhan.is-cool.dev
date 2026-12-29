@@ -27,7 +27,7 @@ enableRobotsTXT = true
   images = ["images/share.png"]
   title = "Azdhan"
   dateFormat = "2 Jan 2006"
-  blogcategories = ["personal essays", "reviews", "thought notes"]
+  blogcategories = ["essays", "reviews", "thought notes", "tech"]
 
 # Markdown settings.
 [markup]

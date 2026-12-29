@@ -15,9 +15,10 @@ nginx (the web server) serves the result. The same folder is backed up at
 | Settings | `hugo.toml` |
 | Homepage (the about page) | `content/_index.md` |
 | All posts page | `content/blog/_index.md` → `/blog/` |
-| Personal essays | `content/personal-essays/` |
+| Essays | `content/essays/` |
 | Reviews | `content/reviews/` |
 | Thought notes | `content/thought-notes/` |
+| Tech | `content/tech/` |
 | New post template | `template.md` |
 | Theme | hugo-bearblog, in `/srv/blog/themes/hugo-bearblog` |
 
@@ -28,9 +29,9 @@ content/
 ├─ _index.md                         →  /
 ├─ blog/
 │  └─ _index.md                      →  /blog/
-├─ personal-essays/
-│  ├─ _index.md                      →  /personal-essays/
-│  └─ my-essay.md                    →  /personal-essays/my-essay/
+├─ essays/
+│  ├─ _index.md                      →  /essays/
+│  └─ my-essay.md                    →  /essays/my-essay/
 ├─ reviews/
 │  ├─ _index.md                      →  /reviews/
 │  ├─ movie-reviews/
@@ -78,7 +79,8 @@ Where to put it:
 
 | Kind of writing | Folder | Example |
 | --- | --- | --- |
-| Personal essay | `content/personal-essays/` | `my-first-essay.md` |
+| Essay | `content/essays/` | `my-first-essay.md` |
+| Tech post | `content/tech/` | `my-tech-post.md` |
 | Movie review | `content/reviews/movie-reviews/` | `ctrl-2024.md` |
 | Series review | `content/reviews/series-reviews/` | `the-bear.md` |
 | Short film review | `content/reviews/short-film-reviews/` | `a-short-film.md` |

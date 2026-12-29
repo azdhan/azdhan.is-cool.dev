@@ -24,9 +24,13 @@ now i'm using my understanding of my workflow and priorities to build things
 using AI. These include the tools, automations, experiments. mostly for personal
 productivity. explore my builds here.
 
-recommended readings to know me and my thinking:
+
 
 [full resume is here.](https://azdhan.is-cool.dev/resume/)
+
+
+
+
 
 
 
