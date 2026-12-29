@@ -1,7 +1,7 @@
 +++
 title = "the man who fell in love with chatGPT"
 date = "2026-12-12"
-tags = \["ai", "shortfilm," ]
+tags = ["ai", "shortfilm," ]
 draft = false
 +++
 
